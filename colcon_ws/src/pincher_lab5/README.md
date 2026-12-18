@@ -2,13 +2,7 @@
 
 Paquete `ament_python` con los programas de las actividades 4 a 15. **No modifica** los paquetes de la guía (`pincher_control`, `pincher_description`): reutiliza el nodo `control_servo` tal cual y agrega encima una capa con la convención DH, límites seguros, trayectorias, cinemática y registro de datos.
 
-## 1. Por qué RViz mostraba el robot doblado
-
-El `robot.xacro` de la guía base modela el **Interbotix PincherX‑100** (mallas `px100_*.stl`). En ese modelo, con todas las articulaciones en 0 el brazo forma una "L": el brazo superior vertical y el antebrazo y la pinza horizontales hacia adelante (TCP en x = 251 mm, z = 190 mm). El robot del laboratorio es el **PhantomX Pincher original** (brackets Bioloid F2/F3/F4/F10 y AX‑12A): con todos los servos en 512 queda **recto y vertical**. No es un problema de calibración: son dos geometrías distintas.
-
-Este paquete trae `urdf/pincher_lab5.urdf.xacro`, construido directamente desde la tabla DH, con q = 0 → brazo recto. Así RViz, la cinemática directa y el robot real coinciden por construcción. La equivalencia URDF ↔ DH se verificó numéricamente (diferencia máxima ≈ 2·10⁻¹⁶ en 100 configuraciones aleatorias).
-
-## 2. Arquitectura
+## 1. Arquitectura
 
 ```mermaid
 flowchart LR
@@ -27,7 +21,7 @@ flowchart LR
 - Todos los comandos pasan por la verificación de límites seguros y de altura mínima del codo, la muñeca y el TCP. **Una trayectoria se rechaza completa si cualquiera de sus puntos es inválido, antes de enviar nada.**
 - Ctrl+C durante un movimiento: el robot se queda en la última posición medida.
 
-## 3. Instalación
+## 2. Instalación
 
 ```bash
 # 1) Copiar (o enlazar) el paquete dentro del workspace de la guía
@@ -55,7 +49,7 @@ Pruebas sin ROS de la cinemática y las trayectorias:
 cd ~/ros2_lyrical/phantom_ws/src/pincher_lab5 && python3 -m pytest -q test
 ```
 
-## 4. Lanzar el sistema
+## 3. Lanzar el sistema
 
 ```bash
 # Simulación (sin abrir el puerto serie)
@@ -73,7 +67,7 @@ ros2 launch pincher_lab5 lab5.launch.py use_hardware:=true port:=/dev/ttyUSB0
 > No lance al mismo tiempo `pincher_system.launch.py` de la guía ni `joint_state_publisher_gui`: también publican `/joint_states`.
 > La GUI Tkinter de la guía usa la convención del controlador, no la DH; no la use junto con estos scripts.
 
-## 5. Flujo de trabajo recomendado
+## 4. Flujo de trabajo recomendado
 
 Cada script guarda CSV, gráficas PNG y tablas Markdown en `~/lab5_resultados/actXX_<fecha>/` (cambiar con `results_dir` en `lab5.yaml`). Siempre se puede probar primero en simulación.
 
@@ -95,7 +89,7 @@ Cada script guarda CSV, gráficas PNG y tablas Markdown en `~/lab5_resultados/ac
 
 El orden es intencional: primero se confirman los sentidos de giro y los límites seguros, porque todas las demás actividades dependen de ellos.
 
-## 6. Parámetros importantes (`config/lab5.yaml`)
+## 5. Parámetros importantes (`config/lab5.yaml`)
 
 - `lab_signs`: valor inicial tomado de la tabla de la Actividad 2. **Confírmelo con `act01`** antes de mover el robot con trayectorias.
 - `safe_limits_deg`: los valores iniciales son conservadores; la pinza está en ±15° hasta que se midan sus topes reales.
@@ -104,7 +98,7 @@ El orden es intencional: primero se confirman los sentidos de giro y los límite
 - `activity7_configs`, `activity9`, `activity10`, `activity12_targets`, `activity14`: datos de cada actividad.
 - `config/coreografia.yaml`: **plantilla** de 53 s; ajuste cada `t` a momentos identificables de la canción elegida.
 
-## 7. Convención DH y cinemática
+## 6. Convención DH y cinemática
 
 | i | θᵢ | dᵢ | aᵢ | αᵢ |
 |---|---|---|---|---|
