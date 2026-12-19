@@ -238,3 +238,5 @@ colcon test --packages-select pincher_lab5
 - El estado depende de que el modelo detecte cada tubo. Con tubos de colores o texturas distintos a los del entrenamiento puede contar mal.
 - La cámara entrega unos 13 Hz de los 30 pedidos y la evaluación publica a 2 Hz, por la carga de la Raspberry. `usb_cam` publica 5 transportes de imagen y solo se usa `raw`.
 - Al cerrar el controlador puede aparecer "Port is in use!" y dejar los motores con torque. No use la GUI de `pincher_control` junto con la rutina: usa otra convención de signos.
+
+## [Video](https://youtu.be/d6eaoScuYOY)
